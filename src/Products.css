@@ -1,0 +1,148 @@
+/* Global box-sizing */
+* {
+  box-sizing: border-box;
+}
+
+/* Row spacing */
+.row.g-4 {
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px; /* spacing between cards */
+}
+
+/* Nav pills */
+.nav .nav-link {
+  color: #198754;
+  border-radius: 20px;
+  padding: 6px 14px;
+  transition: background 0.2s, color 0.2s;
+  margin: 5px 5px 0 0;
+  cursor: pointer;
+}
+
+.nav .nav-link:hover,
+.nav .nav-link.active {
+  background: #198754;
+  color: #fff !important;
+}
+
+/* Product card */
+.product-card {
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  display: flex;
+  flex-direction: row; /* row layout */
+  height: auto;
+  background: #fff;
+  flex: 1 1 100%; /* default full width */
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+}
+
+/* Product image */
+.product-card img {
+  width: 40%; /* image on left side */
+  object-fit: cover;
+  border-top-left-radius: 12px;
+  border-bottom-left-radius: 12px;
+  background-color: #f8f9fa;
+  transition: transform 0.3s ease;
+}
+
+.product-card:hover img {
+  transform: scale(1.05);
+}
+
+/* Card body */
+.card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+}
+
+/* Title & text */
+.card-title {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.card-text {
+  font-size: 0.9rem;
+  color: #6c757d;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;  /* WebKit */
+  line-clamp: 2;           /* Standard */
+  margin-bottom: auto;
+}
+
+
+/* Badges */
+.badge {
+  font-size: 0.75rem;
+  padding: 4px 8px;
+  border-radius: 12px;
+}
+
+/* Buttons hover */
+.btn-outline-success:hover {
+  background-color: #198754;
+  color: #fff !important;
+  border-color: #198754;
+}
+
+.btn-outline-danger:hover {
+  background-color: #dc3545;
+  color: #fff !important;
+  border-color: #dc3545;
+}
+
+/* Responsive adjustments */
+
+/* Large screens: 2 cards per row */
+@media (min-width: 992px) {
+  .product-card {
+    flex: 0 0 48%;
+    margin-right: 2%;
+  }
+  .product-card:nth-child(2n) {
+    margin-right: 0; /* remove margin for second card in row */
+  }
+  .product-card img {
+    width: 35%;
+  }
+}
+
+/* Medium screens: 1 card per row, full width */
+@media (max-width: 991px) {
+  .product-card {
+    flex: 1 1 100%;
+    margin-right: 0;
+  }
+  .product-card img {
+    width: 40%;
+  }
+}
+
+/* Small screens: stack image on top */
+@media (max-width: 576px) {
+  .product-card {
+    flex-direction: column; /* stack image above text */
+  }
+  .product-card img {
+    width: 100%;
+    border-top-right-radius: 12px;
+    border-bottom-left-radius: 0;
+    aspect-ratio: 16/9;
+  }
+}
